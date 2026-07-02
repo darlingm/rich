@@ -48,6 +48,7 @@ class Live(JupyterMixin, RenderHook):
         auto_refresh (bool, optional): Enable auto refresh. If disabled, you will need to call `refresh()` or `update()` with refresh flag. Defaults to True
         refresh_per_second (float, optional): Number of times per second to refresh the live display. Defaults to 4.
         transient (bool, optional): Clear the renderable on exit (has no effect when screen=True). Defaults to False.
+        final_newline (bool, optional): Move to a new line when the live display stops. Defaults to True.
         redirect_stdout (bool, optional): Enable redirection of stdout, so ``print`` may be used. Defaults to True.
         redirect_stderr (bool, optional): Enable redirection of stderr. Defaults to True.
         vertical_overflow (VerticalOverflowMethod, optional): How to handle renderable when it is too tall for the console. Defaults to "ellipsis".
@@ -63,6 +64,7 @@ class Live(JupyterMixin, RenderHook):
         auto_refresh: bool = True,
         refresh_per_second: float = 4,
         transient: bool = False,
+        final_newline: bool = True,
         redirect_stdout: bool = True,
         redirect_stderr: bool = True,
         vertical_overflow: VerticalOverflowMethod = "ellipsis",
@@ -84,6 +86,7 @@ class Live(JupyterMixin, RenderHook):
         self.auto_refresh = auto_refresh
         self._started: bool = False
         self.transient = True if screen else transient
+        self.final_newline = final_newline
 
         self._refresh_thread: Optional[_RefreshThread] = None
         self.refresh_per_second = refresh_per_second
@@ -170,6 +173,7 @@ class Live(JupyterMixin, RenderHook):
                         not self._alt_screen
                         and self.console.is_terminal
                         and self._live_render.last_render_height
+                        and self.final_newline
                     ):
                         self.console.line()
                     self.console.show_cursor(True)

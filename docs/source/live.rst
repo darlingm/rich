@@ -80,6 +80,7 @@ Transient display
 ~~~~~~~~~~~~~~~~~
 
 Normally when you exit live context manager (or call :meth:`~rich.live.Live.stop`) the last refreshed item remains in the terminal with the cursor on the following line.
+If you want to manage the cursor position yourself, set ``final_newline=False`` to leave the cursor after the final live display.
 You can also make the live display disappear on exit by setting ``transient=True`` on the Live constructor.
 
 Auto refresh

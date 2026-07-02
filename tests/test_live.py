@@ -51,6 +51,15 @@ def test_growing_display() -> None:
     )
 
 
+def test_live_final_newline_false() -> None:
+    console = create_capture_console(width=20, height=5)
+    console.begin_capture()
+    with Live("Done", console=console, auto_refresh=False, final_newline=False):
+        pass
+    output = console.end_capture()
+    assert output == "\x1b[?25lDone\r\x1b[2KDone\x1b[?25h"
+
+
 def test_growing_display_transient() -> None:
     console = create_capture_console()
     console.begin_capture()
